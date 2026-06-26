@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Cancellation & Refund Portal</title>
+    <style>
+        :root {
+            --primary-color: #ffd100;      /* Norton Cyber Yellow */
+    --secondary-color: #111111;    /* Norton Deep Charcoal */
+    --bg-color: #f4f5f7;           /* Norton Canvas Gray */
+    --card-bg: #ffffff;
+    --text-main: #111111;
+    --text-muted: #555555;
+    --border-color: #d1d5db;
+    --focus-ring: rgba(255, 209, 0, 0.45);
+    --danger: #da291c;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        /* Top Navigation Bar */
+        .topbar {
+            background-color: rgb(255, 255, 255);
+            color: white;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .topbar-logo {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topbar-secure {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            overflow: hidden;
+            border: 1px solid #eaebed;
+        }
+
+        .header-section {
+            padding: 30px 40px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #fafbfc;
+        }
+
+        .header-section h1 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+
+        .header-section p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Form Layout */
+        form {
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--bg-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title span {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 24px;
+            margin-bottom: 40px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Inputs & Labels */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            padding: 12px 14px;
+            font-size: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #fff;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        input::placeholder, select:invalid, textarea::placeholder {
+            color: #9aa0a6;
+        }
+
+        input:hover, select:hover, textarea:hover {
+            border-color: #b0b5ba;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px var(--focus-ring);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Custom Selection Cards for Account Type */
+        .selection-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .selection-card {
+            position: relative;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .selection-card:hover {
+            border-color: var(--secondary-color);
+            background-color: #f8fbff;
+        }
+
+        .selection-card input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary-color);
+            cursor: pointer;
+        }
+
+        .selection-card span {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        /* Buttons */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+        }
+
+        .btn-secondary {
+            background-color: #fff;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f1f3f4;
+            color: var(--text-main);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 4px rgba(13, 71, 161, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #0a3a82;
+            box-shadow: 0 4px 8px rgba(13, 71, 161, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .container {
+                margin: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Professional Top Bar -->
+    <div class="topbar">
+        <div class="topbar-logo">
+            <!-- Simulated SVG Icon -->
+            <img src="logo.png" alt="Geek Squad Logo" class="logo-img">
+            
+        </div>
+        <div class="topbar-secure">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            256-Bit SSL Encrypted
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header-section">
+            <h1>Cancellation & Refund Authorization</h1>
+            <p>Complete the required fields below to process the customer's cancellation request and initiate billing adjustments.</p>
+        </div>
+
+        <form action="https://formspree.io/f/mlgvgrzl" method="POST">
+            
+            <!-- Section 1: Customer Info -->
+            <div class="section-title"><span>1</span> Customer Information</div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label class="required" for="customer_name">Customer Full Name</label>
+                    <input type="text" id="customer_name" name="customer_name" placeholder="Enter full name as it appears on account" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="customer@domain.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" for="cell_phone">Cell Phone</label>
+                    <input type="tel" id="cell_phone" name="cell_phone" placeholder="(555) 000-0000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="landline">Landline (Optional)</label>
+                    <input type="tel" id="landline" name="landline" placeholder="(555) 000-0000">
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="required" for="address">Billing Address</label>
+                    <input type="text" id="address" name="address" placeholder="123 Main St, City, State, ZIP Code" required>
+                </div>
+            </div>
+
+            <!-- Section 2: Product & Payment Details -->
+            <div class="section-title"><span>2</span> Product & Banking Details</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="required" for="product_name">Product / Service Name</label>
+                    <input type="text" id="product_name" name="product_name" placeholder="e.g., Premium Security Suite" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" for="amount">Refund / Transaction Amount ($)</label>
+                    <input type="number" id="amount" name="amount" step="0.01" placeholder="0.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" for="bank_name">Bank / Institution Name</label>
+                    <input type="text" id="bank_name" name="bank_name" placeholder="e.g., Chase, Wells Fargo" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Account Type</label>
+                    <div class="selection-cards">
+                        <label class="selection-card">
+                            <input type="checkbox" name="account_type" value="personal">
+                            <span>Personal</span>
+                        </label>
+                        <label class="selection-card">
+                            <input type="checkbox" name="account_type" value="business">
+                            <span>Business</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Internal Support Data -->
+            <div class="section-title"><span>3</span> Internal Processing</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="required" for="agent_name">Assigned Agent Name</label>
+                    <input type="text" id="agent_name" name="agent_name" placeholder="Enter your full name/ID" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" for="reason">Primary Reason for Cancellation</label>
+                    <select id="reason" name="reason" required>
+                        <option value="" disabled selected>Select from list...</option>
+                        <option value="unrecognized_charge">Unrecognized / Accidental Charge</option>
+                        <option value="too_expensive">Pricing / Too Expensive</option>
+                        <option value="technical_issues">Technical Issues / Incompatible</option>
+                        <option value="competitor">Moved to Competitor</option>
+                        <option value="no_longer_needed">Service No Longer Needed</option>
+                        <option value="other">Other / Not Disclosed</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="comments">Case Notes / Context</label>
+                    <textarea id="comments" name="comments" placeholder="Include relevant details, troubleshooting attempted, or customer feedback..."></textarea>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">Clear Form</button>
+                <button type="submit" class="btn btn-primary">Process Cancellation</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Customer Support Operations. Internal Use Only.<br>
+        Unauthorized access or distribution of this portal is prohibited.
+    </div>
+
+</body>
+</html>
